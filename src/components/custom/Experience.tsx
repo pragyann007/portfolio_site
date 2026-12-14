@@ -132,7 +132,7 @@ export default function Experience() {
                 </div>
 
                 <h3 className="font-serif text-xl font-bold text-[#121212] leading-snug">
-                  {item.role} —{" "}
+                  {item.role},{" "}
                   <span className="font-normal text-[#3A3A38]">
                     {item.organization}
                   </span>
@@ -145,7 +145,7 @@ export default function Experience() {
                       className="text-sm text-[#3A3A38] leading-relaxed flex items-start gap-2"
                     >
                       <span className="font-mono text-xs text-[#121212] mt-1 select-none">
-                        —
+                        •
                       </span>
                       <span>{bullet}</span>
                     </li>

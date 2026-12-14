@@ -9,7 +9,7 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto px-4 sm:px-8 py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="space-y-0.5">
           <div className="font-serif text-base font-bold text-[#121212]">
-            The Pragyan Dispatch — Kathmandu Systems Chronicle
+            The Pragyan Dispatch · Kathmandu Systems Chronicle
           </div>
           <p className="font-mono text-[11px] text-[#63625D]">
             © {year} Pragyan Thapaliya • Kathmandu, Nepal • Backend, AI &amp;

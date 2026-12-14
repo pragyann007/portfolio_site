@@ -57,7 +57,7 @@ export default function Hero() {
             >
               Backend and AI-focused engineer building reliable APIs, RAG &amp;
               agentic workflows, real-time systems, and end-to-end products.
-              Built for high-ownership execution—from backend internals and data
+              Built for high-ownership execution, from backend internals and data
               pipelines to applied AI and hands-on problem solving.
             </p>
 
@@ -121,7 +121,7 @@ export default function Hero() {
               <div>
                 <div className="flex items-center justify-between pb-2.5 mb-4 border-b border-[#121212]">
                   <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#121212]">
-                    IN BRIEF — CURRENT DESK
+                    IN BRIEF: CURRENT DESK
                   </span>
                   <span className="font-mono text-[10px] uppercase tracking-widest text-[#8F1D1D] font-semibold">
                     BULLETIN
@@ -157,7 +157,7 @@ export default function Hero() {
                     </span>
                     <span className="text-[#3A3A38] text-[13px] leading-snug block">
                       Top 12 overall; Top 5 among top 4 selected teams with
-                      Judge Honourable Mention —{" "}
+                      Judge Honourable Mention:{" "}
                       <a
                         href="https://projectastra.earth/"
                         target="_blank"

@@ -341,7 +341,7 @@ export default function Skills3DCanvas({
         aria-label="Interactive 3D capability globe. Drag to rotate or click nodes to highlight a domain."
       />
       <div className="pointer-events-none absolute top-0 left-0 right-0 px-3 py-2 border-b border-[#C5BFB2] bg-[#F3EFE6]/90 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#3A3A38]">
-        <span>FIG. 01 — SPATIAL CAPABILITY SPHERE</span>
+        <span>FIG. 01: SPATIAL CAPABILITY SPHERE</span>
         <span className="text-[#8F1D1D] font-semibold">
           {activeCategory ? activeCategory.toUpperCase() : "DRAG TO INSPECT"}
         </span>

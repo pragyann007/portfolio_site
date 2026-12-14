@@ -22,7 +22,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "The Pragyan Dispatch — Kathmandu Systems Chronicle | Backend & AI",
+  title: "The Pragyan Dispatch | Kathmandu Systems Chronicle | Backend & AI",
   description:
     "Physical broadsheet engineering dossier of Pragyan Thapaliya: production backends, AI agents & RAG, real-time systems, Rust, and applied FDE builds.",
 };

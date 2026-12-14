@@ -75,11 +75,11 @@ export default function LearningAndExtras() {
                 </span>
               </div>
               <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#121212] mb-2">
-                Rust — Systems &amp; Inference Foundations
+                Rust: Systems &amp; Inference Foundations
               </h3>
               <p className="text-sm text-[#3A3A38] leading-relaxed mb-4">
-                Actively mastering Rust—ownership &amp; borrowing, zero-cost
-                abstractions, and systems &amp; CLI/service foundations—with the
+                Actively mastering Rust (ownership &amp; borrowing, zero-cost
+                abstractions, and systems &amp; CLI/service foundations) with the
                 goal of moving into high-performance systems and AI inference
                 engineering.
               </p>

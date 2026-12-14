@@ -29,7 +29,7 @@ const projectDispatches: ProjectDispatch[] = [
   {
     id: "goflow",
     number: "01",
-    title: "GoFlow — Workflow & Automation Engine",
+    title: "GoFlow: Workflow & Automation Engine",
     year: "2026",
     category: "Backend & Systems",
     featured: true,
@@ -50,7 +50,7 @@ const projectDispatches: ProjectDispatch[] = [
   {
     id: "project-astra",
     number: "02",
-    title: "Project Astra — Mars Astronaut Routing & Simulation",
+    title: "Project Astra: Mars Astronaut Routing & Simulation",
     year: "2026",
     category: "AI & Simulation",
     featured: true,
@@ -67,7 +67,7 @@ const projectDispatches: ProjectDispatch[] = [
   {
     id: "flivix",
     number: "03",
-    title: "Flivix — AI SaaS Platform",
+    title: "Flivix: AI SaaS Platform",
     year: "Current",
     category: "AI & Simulation",
     featured: true,
@@ -93,7 +93,7 @@ const projectDispatches: ProjectDispatch[] = [
   {
     id: "baatchit",
     number: "05",
-    title: "BaatChit — Peer-to-Peer Video Calling Platform",
+    title: "BaatChit: Peer-to-Peer Video Calling Platform",
     year: "2026",
     category: "Real-Time & Full-Stack",
     stack: ["React", "Node.js", "Express", "MongoDB", "Socket.IO", "WebRTC"],
@@ -121,7 +121,7 @@ const projectDispatches: ProjectDispatch[] = [
   {
     id: "edtech-lms",
     number: "07",
-    title: "Learning Management & EdTech Platform — Durbar Physics / MERN LMS",
+    title: "Learning Management & EdTech Platform (Durbar Physics / MERN LMS)",
     year: "2025",
     category: "Real-Time & Full-Stack",
     stack: ["MongoDB", "Express", "React", "Node.js", "JWT", "RBAC"],
