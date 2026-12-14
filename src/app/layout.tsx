@@ -22,9 +22,9 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "The Engineering Chronicle — Pragyan Thapaliya | Backend & AI Systems",
+  title: "The Pragyan Dispatch — Kathmandu Systems Chronicle | Backend & AI",
   description:
-    "Broadsheet engineering dossier of Pragyan Thapaliya: backend systems, AI agents & RAG workflows, real-time infrastructure, and applied FDE builds.",
+    "Physical broadsheet engineering dossier of Pragyan Thapaliya: production backends, AI agents & RAG, real-time systems, Rust, and applied FDE builds.",
 };
 
 export default function RootLayout({
@@ -35,7 +35,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} bg-[#F4F1EA] text-[#141413] newsprint-grain antialiased min-h-screen flex flex-col`}
+        className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} bg-[#F3EFE6] text-[#121212] newsprint-grain antialiased min-h-screen flex flex-col`}
       >
         <ViewTransitions>
           <NavBar />

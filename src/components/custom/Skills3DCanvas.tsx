@@ -134,7 +134,7 @@ export default function Skills3DCanvas({
         const pos = new THREE.Vector3(x, y, z);
         clusterPoints.push(pos);
 
-        const mat = new THREE.MeshBasicMaterial({ color: 0x141413 });
+        const mat = new THREE.MeshBasicMaterial({ color: 0x121212 });
         const mesh = new THREE.Mesh(nodeGeo, mat);
         mesh.position.copy(pos);
         mesh.userData = { category: cat };
@@ -242,10 +242,10 @@ export default function Skills3DCanvas({
     resizeObserver.observe(container);
 
     let animId = 0;
-    const crimsonColor = new THREE.Color(0x991b1b);
-    const pressBlackColor = new THREE.Color(0x141413);
+    const crimsonColor = new THREE.Color(0x8f1d1d);
+    const pressBlackColor = new THREE.Color(0x121212);
     const mutedColor = new THREE.Color(0x8c8a82);
-    const activeEdgeColor = new THREE.Color(0x991b1b);
+    const activeEdgeColor = new THREE.Color(0x8f1d1d);
     const idleEdgeColor = new THREE.Color(0xb8b2a6);
 
     const animate = () => {
@@ -322,11 +322,11 @@ export default function Skills3DCanvas({
 
   if (!webglSupported) {
     return (
-      <div className="w-full h-[340px] flex flex-col items-center justify-center p-6 text-center bg-[#ECE7DC]/75 border border-[#141413]">
-        <div className="font-mono text-xs text-[#141413] uppercase tracking-wider mb-1">
+      <div className="w-full h-[340px] flex flex-col items-center justify-center p-6 text-center bg-[#EAE4D7]/80 border border-[#121212]">
+        <div className="font-mono text-xs text-[#121212] uppercase tracking-wider mb-1">
           Spatial Capability Sphere
         </div>
-        <p className="text-xs text-[#3F3F3C] max-w-xs">
+        <p className="text-xs text-[#3A3A38] max-w-xs">
           Backend &amp; Core Infra • AI • Frontend • Blockchain
         </p>
       </div>
@@ -334,19 +334,19 @@ export default function Skills3DCanvas({
   }
 
   return (
-    <div className="relative w-full h-[340px] sm:h-[370px] bg-[#ECE7DC]/70 border border-[#141413] overflow-hidden">
+    <div className="relative w-full h-[340px] sm:h-[370px] bg-[#EAE4D7]/75 border border-[#121212] overflow-hidden">
       <div
         ref={mountRef}
         className="w-full h-full"
         aria-label="Interactive 3D capability globe. Drag to rotate or click nodes to highlight a domain."
       />
-      <div className="pointer-events-none absolute top-0 left-0 right-0 px-3 py-2 border-b border-[#C9C4B8] bg-[#F4F1EA]/85 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#3F3F3C]">
+      <div className="pointer-events-none absolute top-0 left-0 right-0 px-3 py-2 border-b border-[#C5BFB2] bg-[#F3EFE6]/90 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#3A3A38]">
         <span>FIG. 01 — SPATIAL CAPABILITY SPHERE</span>
-        <span className="text-[#991B1B] font-semibold">
+        <span className="text-[#8F1D1D] font-semibold">
           {activeCategory ? activeCategory.toUpperCase() : "DRAG TO INSPECT"}
         </span>
       </div>
-      <div className="pointer-events-none absolute bottom-2.5 left-3 font-mono text-[10px] text-[#686762]">
+      <div className="pointer-events-none absolute bottom-2.5 left-3 font-mono text-[10px] text-[#63625D]">
         Hover or click a domain column to focus nodes
       </div>
     </div>

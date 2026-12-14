@@ -2,13 +2,13 @@
 @import "tw-animate-css";
 
 @theme {
-  --color-newsprint: #F4F1EA;
-  --color-newsprint-tint: #ECE7DC;
-  --color-press-black: #141413;
-  --color-ink-secondary: #3F3F3C;
-  --color-ink-muted: #686762;
-  --color-rule-light: #C9C4B8;
-  --color-crimson: #991B1B;
+  --color-newsprint: #F3EFE6;
+  --color-newsprint-tint: #EAE4D7;
+  --color-press-black: #121212;
+  --color-ink-secondary: #3A3A38;
+  --color-ink-muted: #63625D;
+  --color-rule-light: #C5BFB2;
+  --color-crimson: #8F1D1D;
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
@@ -16,13 +16,13 @@
 }
 
 :root {
-  --newsprint: #F4F1EA;
-  --newsprint-tint: #ECE7DC;
-  --press-black: #141413;
-  --ink-secondary: #3F3F3C;
-  --ink-muted: #686762;
-  --rule-light: #C9C4B8;
-  --crimson: #991B1B;
+  --newsprint: #F3EFE6;
+  --newsprint-tint: #EAE4D7;
+  --press-black: #121212;
+  --ink-secondary: #3A3A38;
+  --ink-muted: #63625D;
+  --rule-light: #C5BFB2;
+  --crimson: #8F1D1D;
 }
 
 @layer base {
@@ -46,23 +46,15 @@
   }
 
   ::selection {
-    background-color: rgba(153, 27, 27, 0.14);
-    color: #141413;
+    background-color: rgba(143, 29, 29, 0.14);
+    color: #121212;
   }
 }
 
 /* Subtle physical newsprint texture */
 .newsprint-grain {
-  background-image: radial-gradient(rgba(20, 20, 19, 0.04) 1px, transparent 0);
+  background-image: radial-gradient(rgba(18, 18, 18, 0.04) 1px, transparent 0);
   background-size: 20px 20px;
-}
-
-/* Broadsheet double rule */
-.broadsheet-double-rule {
-  border-top: 2px solid #141413;
-  border-bottom: 1px solid #141413;
-  padding-top: 2px;
-  padding-bottom: 2px;
 }
 
 /* Crisp editorial focus ring */

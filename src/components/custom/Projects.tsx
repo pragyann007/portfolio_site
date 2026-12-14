@@ -44,7 +44,7 @@ const projectDispatches: ProjectDispatch[] = [
       "Next.js",
     ],
     summary:
-      'Open-source workflow automation tool ("40 products in 40 weeks"). Custom DAG execution engine using Kahn\'s algorithm for parallel dependency resolution, BullMQ + Upstash Redis background queues, live Socket.IO execution streaming, and reusable node registry.',
+      'Open-source workflow engine ("40 products in 40 weeks") with a custom DAG execution engine (Kahn\'s algorithm) for parallel dependency resolution, BullMQ + Upstash Redis queues, live Socket.IO execution streaming, and modular node registry.',
     link: { label: "gooflow.vercel.app", href: "https://gooflow.vercel.app/" },
   },
   {
@@ -61,7 +61,7 @@ const projectDispatches: ProjectDispatch[] = [
       "Web / AI Systems",
     ],
     summary:
-      "Built for the NASA Space Apps Challenge (finished Top 12 locally and Top 5 among selected teams with a Judge Honourable Mention). Provides interactive map visualization via OpenLayers and simulation logic recommending efficient paths with minimal resource consumption based on astronaut conditions.",
+      "NASA Space Apps project (Local Top 12; Top 5 among top 4 selected teams + Judge Honourable Mention). Uses OpenLayers map visualization and simulation logic to recommend efficient routes with minimal resource consumption based on astronaut conditions.",
     link: { label: "projectastra.earth", href: "https://projectastra.earth/" },
   },
   {
@@ -71,9 +71,9 @@ const projectDispatches: ProjectDispatch[] = [
     year: "Current",
     category: "AI & Simulation",
     featured: true,
-    stack: ["AI Workflows", "Full-Stack", "Web App"],
+    stack: ["AI SaaS", "LLM Workflows", "Full-Stack"],
     summary:
-      "Active AI SaaS product focused on practical AI-driven generation and workflows.",
+      "Active AI SaaS platform focused on practical AI generation and end-to-end workflows.",
     link: { label: "flivix.vercel.app", href: "https://flivix.vercel.app/" },
   },
   {
@@ -84,7 +84,7 @@ const projectDispatches: ProjectDispatch[] = [
     category: "Backend & Systems",
     stack: ["Node.js", "UDP", "DNS", "React", "Socket.IO"],
     summary:
-      "Custom UDP DNS server intercepting queries, filtering ~80K domains via fast lookups, and forwarding allowed traffic to Cloudflare (1.1.1.1) with real-time monitoring.",
+      "Custom UDP DNS server filtering ~80K domains via fast lookups and forwarding allowed queries to Cloudflare (1.1.1.1) with real-time monitoring.",
     link: {
       label: "Demo Dispatch",
       href: "https://www.linkedin.com/feed/update/urn:li:activity:7500764692206731264/",
@@ -98,7 +98,7 @@ const projectDispatches: ProjectDispatch[] = [
     category: "Real-Time & Full-Stack",
     stack: ["React", "Node.js", "Express", "MongoDB", "Socket.IO", "WebRTC"],
     summary:
-      "Peer-to-peer random video calling platform built with native WebRTC APIs and a custom Socket.IO signaling server for matchmaking, SDP exchange, and ICE negotiation.",
+      "Peer-to-peer video calling platform built with native WebRTC APIs and a custom Socket.IO signaling server for matchmaking, SDP exchange, and ICE negotiation.",
     link: {
       label: "baattchitt.netlify.app",
       href: "https://baattchitt.netlify.app/",
@@ -112,33 +112,22 @@ const projectDispatches: ProjectDispatch[] = [
     category: "AI & Simulation",
     stack: ["React", "Node.js", "Express", "MongoDB", "OpenAI"],
     summary:
-      "AI-assisted website/component generation platform built on MERN with OpenAI integration.",
+      "AI-powered website/component builder on MERN with OpenAI integration.",
     link: {
       label: "GitHub Repo",
       href: "https://github.com/pragyann007/galaxio-ai-builder",
     },
   },
   {
-    id: "durbar-physics",
+    id: "edtech-lms",
     number: "07",
-    title: "Durbar Physics Platform",
+    title: "Learning Management & EdTech Platform — Durbar Physics / MERN LMS",
     year: "2025",
-    category: "Real-Time & Full-Stack",
-    stack: ["React", "Node.js", "Express", "MongoDB"],
-    summary:
-      "Full-stack MERN learning platform supporting 40+ active users across 100+ physics topics.",
-    link: { label: "durbarphysics.com", href: "https://durbarphysics.com/" },
-  },
-  {
-    id: "lms-platform",
-    number: "08",
-    title: "LMS Platform — MERN Stack",
-    year: "Production",
     category: "Real-Time & Full-Stack",
     stack: ["MongoDB", "Express", "React", "Node.js", "JWT", "RBAC"],
     summary:
-      "Production learning system used by 100+ active users with course/enrollment workflows, RBAC, payment tracking, and email notifications.",
-    link: { label: "GitHub Profile", href: "https://github.com/pragyann007" },
+      "Unified full-stack learning platform used across physics exam prep (40+ active users, 100+ topics) and LMS workflows (100+ active users, course/enrollment management, RBAC, payment tracking, automated emails).",
+    link: { label: "durbarphysics.com", href: "https://durbarphysics.com/" },
   },
 ];
 
@@ -237,27 +226,27 @@ export default function Projects() {
     <section
       id="projects"
       ref={sectionRef}
-      className="border-b-2 border-[#141413] bg-[#F4F1EA]"
+      className="border-b-2 border-[#121212] bg-[#F3EFE6]"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-8 py-10 sm:py-12">
         {/* Section Header + Broadsheet Filter Tabs */}
         <div
           data-proj-section
-          className="flex flex-col md:flex-row md:items-baseline justify-between gap-4 pb-3 mb-6 border-b-2 border-[#141413]"
+          className="flex flex-col md:flex-row md:items-baseline justify-between gap-4 pb-3 mb-6 border-b-2 border-[#121212]"
         >
           <div className="flex items-baseline gap-3">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#991B1B] font-semibold">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#8F1D1D] font-semibold">
               SECTION II
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#141413]">
-              Featured Engineering &amp; AI Projects
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#121212]">
+              Engineering Dispatches
             </h2>
           </div>
 
           <div
             className="flex flex-wrap items-center gap-1.5"
             role="tablist"
-            aria-label="Filter project dispatches"
+            aria-label="Filter engineering dispatches"
           >
             {filters.map((filter) => {
               const active = activeFilter === filter;
@@ -270,8 +259,8 @@ export default function Projects() {
                   onClick={() => setActiveFilter(filter)}
                   className={`px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider border transition-colors cursor-pointer editorial-focus ${
                     active
-                      ? "bg-[#141413] text-[#F4F1EA] border-[#141413]"
-                      : "bg-[#ECE7DC] text-[#3F3F3C] border-[#C9C4B8] hover:border-[#141413] hover:text-[#141413]"
+                      ? "bg-[#121212] text-[#F3EFE6] border-[#121212]"
+                      : "bg-[#EAE4D7] text-[#3A3A38] border-[#C5BFB2] hover:border-[#121212] hover:text-[#121212]"
                   }`}
                 >
                   {filter}
@@ -286,22 +275,22 @@ export default function Projects() {
           <div
             ref={spotlightRef}
             data-proj-section
-            className="border-2 border-[#141413] bg-[#ECE7DC]/70 p-5 sm:p-6 mb-6"
+            className="border-2 border-[#121212] bg-[#EAE4D7]/80 p-5 sm:p-6 mb-6"
           >
-            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 mb-4 border-b border-[#141413]">
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 mb-4 border-b border-[#121212]">
               <div>
-                <div className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-wider text-[#991B1B] font-semibold mb-1.5">
+                <div className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-wider text-[#8F1D1D] font-semibold mb-1.5">
                   <span>FEATURED DISPATCH #{staged.number}</span>
-                  <span className="text-[#C9C4B8]">•</span>
-                  <span className="text-[#3F3F3C]">{staged.category}</span>
+                  <span className="text-[#C5BFB2]">•</span>
+                  <span className="text-[#3A3A38]">{staged.category}</span>
                   {staged.year && (
                     <>
-                      <span className="text-[#C9C4B8]">•</span>
-                      <span className="text-[#686762]">{staged.year}</span>
+                      <span className="text-[#C5BFB2]">•</span>
+                      <span className="text-[#63625D]">{staged.year}</span>
                     </>
                   )}
                 </div>
-                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#141413] tracking-tight">
+                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#121212] tracking-tight">
                   {staged.title}
                 </h3>
               </div>
@@ -311,7 +300,7 @@ export default function Projects() {
                   href={staged.link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-mono uppercase tracking-wider bg-[#141413] text-[#F4F1EA] hover:bg-[#991B1B] transition-colors shrink-0 editorial-focus"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-mono uppercase tracking-wider bg-[#121212] text-[#F3EFE6] hover:bg-[#8F1D1D] transition-colors shrink-0 editorial-focus"
                 >
                   <span>{staged.link.label}</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -320,18 +309,18 @@ export default function Projects() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-              <p className="lg:col-span-8 text-sm sm:text-[15px] text-[#141413] leading-relaxed">
+              <p className="lg:col-span-8 text-sm sm:text-[15px] text-[#121212] leading-relaxed">
                 {staged.summary}
               </p>
               <div className="lg:col-span-4">
-                <div className="font-mono text-[10px] uppercase tracking-widest text-[#686762] mb-2">
+                <div className="font-mono text-[10px] uppercase tracking-widest text-[#63625D] mb-2">
                   Stack &amp; Architecture
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {staged.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="px-2 py-0.5 text-[11px] font-mono bg-[#F4F1EA] border border-[#141413]/40 text-[#141413]"
+                      className="px-2 py-0.5 text-[11px] font-mono bg-[#F3EFE6] border border-[#121212]/40 text-[#121212]"
                     >
                       {tech}
                     </span>
@@ -346,7 +335,7 @@ export default function Projects() {
         <div
           ref={gridRef}
           data-proj-section
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-l border-[#141413] mb-6"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-l border-[#121212] mb-6"
         >
           {filtered.map((project) => {
             const isSelected = staged?.id === project.id;
@@ -363,30 +352,30 @@ export default function Projects() {
                     setSelectedId(project.id);
                   }
                 }}
-                className={`p-4 border-r border-b border-[#141413] flex flex-col justify-between transition-colors cursor-pointer editorial-focus ${
+                className={`p-4 border-r border-b border-[#121212] flex flex-col justify-between transition-colors cursor-pointer editorial-focus ${
                   isSelected
-                    ? "bg-[#ECE7DC]"
-                    : "bg-[#F4F1EA] hover:bg-[#ECE7DC]/55"
+                    ? "bg-[#EAE4D7]"
+                    : "bg-[#F3EFE6] hover:bg-[#EAE4D7]/55"
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-[#C9C4B8]">
-                    <span className="font-mono text-[11px] text-[#686762]">
+                  <div className="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-[#C5BFB2]">
+                    <span className="font-mono text-[11px] text-[#63625D]">
                       NO. {project.number}
                       {project.year ? ` • ${project.year}` : ""}
                     </span>
                     {project.featured && (
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#991B1B] font-semibold">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#8F1D1D] font-semibold">
                         LEAD
                       </span>
                     )}
                   </div>
 
-                  <h3 className="font-serif text-base font-bold text-[#141413] leading-snug mb-2">
+                  <h3 className="font-serif text-base font-bold text-[#121212] leading-snug mb-2">
                     {project.title}
                   </h3>
 
-                  <p className="text-xs text-[#3F3F3C] leading-relaxed mb-3 line-clamp-4">
+                  <p className="text-xs text-[#3A3A38] leading-relaxed mb-3 line-clamp-4">
                     {project.summary}
                   </p>
                 </div>
@@ -396,24 +385,24 @@ export default function Projects() {
                     {project.stack.slice(0, 4).map((tech) => (
                       <span
                         key={tech}
-                        className="px-1.5 py-0.5 text-[10px] font-mono bg-[#F4F1EA] border border-[#C9C4B8] text-[#3F3F3C]"
+                        className="px-1.5 py-0.5 text-[10px] font-mono bg-[#F3EFE6] border border-[#C5BFB2] text-[#3A3A38]"
                       >
                         {tech}
                       </span>
                     ))}
                     {project.stack.length > 4 && (
-                      <span className="px-1.5 py-0.5 text-[10px] font-mono text-[#686762]">
+                      <span className="px-1.5 py-0.5 text-[10px] font-mono text-[#63625D]">
                         +{project.stack.length - 4}
                       </span>
                     )}
                   </div>
 
-                  <div className="pt-2 border-t border-[#C9C4B8] flex items-center justify-between gap-2 font-mono text-[11px]">
+                  <div className="pt-2 border-t border-[#C5BFB2] flex items-center justify-between gap-2 font-mono text-[11px]">
                     <span
                       className={
                         isSelected
-                          ? "text-[#991B1B] font-semibold"
-                          : "text-[#686762]"
+                          ? "text-[#8F1D1D] font-semibold"
+                          : "text-[#63625D]"
                       }
                     >
                       {isSelected ? "● Inspecting" : "Inspect →"}
@@ -424,7 +413,7 @@ export default function Projects() {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-0.5 text-[#141413] hover:text-[#991B1B] underline decoration-[#C9C4B8] underline-offset-2"
+                        className="inline-flex items-center gap-0.5 text-[#121212] hover:text-[#8F1D1D] underline decoration-[#C5BFB2] underline-offset-2"
                       >
                         <span>Open</span>
                         <ArrowUpRight className="w-3 h-3" />
@@ -437,23 +426,22 @@ export default function Projects() {
           })}
         </div>
 
-        {/* Item 09: Compact Broadsheet Row for Developer Tools & Clones */}
+        {/* Item 08: Compact Dev Utilities */}
         <div
           data-proj-section
-          className="border border-[#141413] bg-[#ECE7DC]/55 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+          className="border border-[#121212] bg-[#EAE4D7]/60 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
         >
           <div className="space-y-1 max-w-3xl">
-            <div className="font-mono text-[11px] uppercase tracking-wider text-[#686762]">
-              DISPATCH #09 • DEVELOPER TOOLS &amp; CLONES
+            <div className="font-mono text-[11px] uppercase tracking-wider text-[#63625D]">
+              DISPATCH #08 • COMPACT DEV UTILITIES
             </div>
-            <h3 className="font-serif text-base sm:text-lg font-bold text-[#141413]">
+            <h3 className="font-serif text-base sm:text-lg font-bold text-[#121212]">
               Seal Editor, ExpressCreatePragyan, Manage My Tabs &amp; K72
               Animation Clone
             </h3>
-            <p className="text-xs sm:text-sm text-[#3F3F3C] leading-relaxed">
-              Browser code editor (Seal Editor), Express CLI scaffolding
-              (ExpressCreatePragyan), one-click session manager (Manage My
-              Tabs), and GSAP animation study (K72 Clone).
+            <p className="text-xs sm:text-sm text-[#3A3A38] leading-relaxed">
+              Browser code playground, Express CLI scaffolding, one-click tab
+              session manager, and GSAP animation study.
             </p>
           </div>
 
@@ -468,7 +456,7 @@ export default function Projects() {
             ].map((tech) => (
               <span
                 key={tech}
-                className="px-2 py-0.5 text-[11px] font-mono bg-[#F4F1EA] border border-[#C9C4B8] text-[#141413]"
+                className="px-2 py-0.5 text-[11px] font-mono bg-[#F3EFE6] border border-[#C5BFB2] text-[#121212]"
               >
                 {tech}
               </span>
