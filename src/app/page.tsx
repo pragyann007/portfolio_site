@@ -7,7 +7,7 @@ import Credentials from "@/components/custom/Credentials";
 
 export default function HomePage() {
   return (
-    <div className="bg-[#FBFBF9] text-[#111111]">
+    <div className="bg-[#F4F1EA] text-[#141413]">
       <Hero />
       <Experience />
       <Projects />

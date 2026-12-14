@@ -7,7 +7,7 @@ import { ArrowUpRight } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface ExperienceItem {
+interface DispatchItem {
   role: string;
   organization: string;
   timeframe: string;
@@ -16,14 +16,14 @@ interface ExperienceItem {
   bullets: string[];
 }
 
-const experiences: ExperienceItem[] = [
+const dispatches: DispatchItem[] = [
   {
     role: "Backend Developer",
     organization: "Cagtu (Nepal)",
     timeframe: "Current",
     current: true,
     bullets: [
-      "Building backend services, APIs, reporting/analytics, caching, and database optimizations for wholesale/commerce systems.",
+      "Building and maintaining backend services, APIs, reporting/analytics, caching, and database performance for commerce/wholesale workflows.",
     ],
   },
   {
@@ -33,24 +33,41 @@ const experiences: ExperienceItem[] = [
     current: true,
     link: { label: "flivix.vercel.app", href: "https://flivix.vercel.app/" },
     bullets: [
-      "Building an AI-powered SaaS product (flivix.vercel.app) end-to-end with practical AI workflows and full-stack architecture.",
+      "Building an AI-powered SaaS product (flivix.vercel.app) end-to-end with practical AI workflows and full-stack engineering.",
     ],
   },
   {
-    role: "Full Stack Developer (Internship)",
+    role: "Full Stack Developer Intern",
     organization: "Scodus (On-Site)",
     timeframe: "1.5 Months",
     bullets: [
-      "Built internal automation tools for Finora Restaurant and Finora Finance, including AI-powered menu extraction, financial document/data extraction, and automated workflows.",
-      "Handled on-site POS system setup, printer configuration, and real-world operational troubleshooting bridging software and hardware.",
+      "Built internal automation tools for Finora Restaurant and Finora Finance, including AI-powered menu extraction, financial data extraction, and document processing workflows.",
+      "Handled on-site POS setup, printer configuration, and operational troubleshooting—bridging software systems with real-world business hardware.",
     ],
   },
   {
-    role: "Full Stack Developer",
-    organization: "Freelance (Remote)",
+    role: "AI Automation",
+    organization: "Zenera",
+    timeframe: "Applied AI",
+    bullets: [
+      "Built AI agents and automated business workflows using n8n to turn manual operations into structured pipelines.",
+    ],
+  },
+  {
+    role: "Freelance Full Stack Developer",
+    organization: "Remote Client Work",
     timeframe: "2024–Present",
     bullets: [
-      "Architected and shipped full-stack applications, authentication flows, databases, and API integrations for clients with focus on reliability and clean architecture.",
+      "Delivered full-stack applications, backend APIs, authentication flows, and database integrations for clients.",
+    ],
+  },
+  {
+    role: "Teaching & Community",
+    organization: "CodeGhar",
+    timeframe: "Developer Initiative",
+    link: { label: "youtube.com/@codeghar", href: "https://youtube.com/@codeghar" },
+    bullets: [
+      "Teaches programming and full-stack concepts as a developer-community / hobby initiative.",
     ],
   },
 ];
@@ -65,16 +82,16 @@ export default function Experience() {
     if (prefersReducedMotion || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      gsap.from("[data-exp-row]", {
-        y: 16,
+      gsap.from("[data-dispatch-col]", {
+        y: 14,
         opacity: 0,
         duration: 0.45,
-        stagger: 0.08,
+        stagger: 0.06,
         ease: "power3.out",
         clearProps: "transform,opacity",
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top 82%",
+          start: "top 84%",
           once: true,
         },
       });
@@ -87,85 +104,83 @@ export default function Experience() {
     <section
       id="experience"
       ref={sectionRef}
-      className="border-b border-[#E4E2DC] bg-[#FBFBF9]"
+      className="border-b-2 border-[#141413] bg-[#F4F1EA]"
     >
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-16">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 py-10 sm:py-12">
         {/* Section Header */}
-        <div className="flex items-baseline justify-between gap-4 pb-5 mb-2 border-b border-[#E4E2DC]">
+        <div className="flex flex-wrap items-baseline justify-between gap-3 pb-3 mb-6 border-b-2 border-[#141413]">
           <div className="flex items-baseline gap-3">
-            <span className="font-mono text-xs text-[#52525B]">01</span>
-            <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#111111]">
-              Experience
+            <span className="font-mono text-xs uppercase tracking-widest text-[#991B1B] font-semibold">
+              SECTION I
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#141413]">
+              Experience &amp; Field Dispatches
             </h2>
           </div>
-          <span className="font-mono text-xs text-[#52525B]">
-            Production &amp; Client Work
+          <span className="font-mono text-xs uppercase tracking-wider text-[#686762]">
+            Production • Applied AI • On-Site FDE
           </span>
         </div>
 
-        {/* Dossier Rows */}
-        <div className="divide-y divide-[#E4E2DC]">
-          {experiences.map((item) => (
-            <div
+        {/* Ruled Broadsheet Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#141413]">
+          {dispatches.map((item) => (
+            <article
               key={`${item.organization}-${item.role}`}
-              data-exp-row
-              className="py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8"
+              data-dispatch-col
+              className="p-5 border-r border-b border-[#141413] bg-[#F4F1EA] flex flex-col justify-between"
             >
-              {/* Left Column: Timeframe + Status */}
-              <div className="md:col-span-4 flex flex-col gap-1">
-                <div className="flex items-center gap-2">
-                  {item.current && (
-                    <span
-                      className="w-1.5 h-1.5 rounded-full bg-[#15803D]"
-                      aria-label="Current role"
-                    />
-                  )}
+              <div>
+                <div className="flex items-center justify-between gap-2 pb-2 mb-3 border-b border-[#C9C4B8]">
                   <span
-                    className={`font-mono text-xs ${
+                    className={`font-mono text-[11px] uppercase tracking-wider ${
                       item.current
-                        ? "text-[#15803D] font-medium"
-                        : "text-[#52525B]"
+                        ? "text-[#991B1B] font-semibold"
+                        : "text-[#686762]"
                     }`}
                   >
-                    {item.timeframe}
+                    {item.current ? "● CURRENT" : item.timeframe}
                   </span>
+                  {item.current && (
+                    <span className="font-mono text-[11px] text-[#686762]">
+                      {item.timeframe}
+                    </span>
+                  )}
                 </div>
-                <div className="text-sm font-medium text-[#111111]">
-                  {item.organization}
-                </div>
-                {item.link && (
-                  <a
-                    href={item.link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-mono text-xs text-[#15803D] hover:underline w-fit mt-0.5 editorial-focus rounded-sm"
-                  >
-                    <span>{item.link.label}</span>
-                    <ArrowUpRight className="w-3 h-3" />
-                  </a>
-                )}
-              </div>
 
-              {/* Right Column: Role + Impact Bullets */}
-              <div className="md:col-span-8">
-                <h3 className="text-base sm:text-lg font-semibold text-[#111111] tracking-tight mb-2">
+                <h3 className="font-serif text-lg font-bold text-[#141413] leading-snug">
                   {item.role}
                 </h3>
-                <ul className="space-y-1.5">
+                <div className="font-mono text-xs text-[#3F3F3C] mb-3">
+                  {item.organization}
+                </div>
+
+                <ul className="space-y-2 mb-4">
                   {item.bullets.map((bullet, idx) => (
                     <li
                       key={idx}
-                      className="text-sm sm:text-[15px] text-[#52525B] leading-relaxed flex items-start gap-2.5"
+                      className="text-sm text-[#3F3F3C] leading-relaxed"
                     >
-                      <span className="text-[#111111] font-mono text-xs mt-1 select-none">
-                        —
-                      </span>
-                      <span>{bullet}</span>
+                      {bullet}
                     </li>
                   ))}
                 </ul>
               </div>
-            </div>
+
+              {item.link && (
+                <div className="pt-2.5 border-t border-[#C9C4B8]">
+                  <a
+                    href={item.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-mono text-xs text-[#141413] hover:text-[#991B1B] underline decoration-[#C9C4B8] underline-offset-2 transition-colors editorial-focus rounded-sm"
+                  >
+                    <span>{item.link.label}</span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </a>
+                </div>
+              )}
+            </article>
           ))}
         </div>
       </div>

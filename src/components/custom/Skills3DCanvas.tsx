@@ -13,7 +13,6 @@ interface Skills3DCanvasProps {
 interface NodeMeta {
   category: SkillCategoryKey;
   mesh: THREE.Mesh;
-  baseScale: number;
 }
 
 const CATEGORY_TARGETS: Record<SkillCategoryKey, { x: number; y: number }> = {
@@ -68,7 +67,7 @@ export default function Skills3DCanvas({
     }
 
     const width = container.clientWidth || 360;
-    const height = container.clientHeight || 320;
+    const height = container.clientHeight || 340;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(width, height);
     container.appendChild(renderer.domElement);
@@ -80,30 +79,29 @@ export default function Skills3DCanvas({
     const rootGroup = new THREE.Group();
     scene.add(rootGroup);
 
-    // Outer subtle wireframe globe
+    // Subtle newsprint-ink wireframe globe
     const sphereGeo = new THREE.IcosahedronGeometry(1.55, 1);
     const wireGeo = new THREE.WireframeGeometry(sphereGeo);
     const wireMat = new THREE.LineBasicMaterial({
-      color: 0xd4d2ca,
+      color: 0xb8b2a6,
       transparent: true,
       opacity: 0.75,
     });
     const wireframe = new THREE.LineSegments(wireGeo, wireMat);
     rootGroup.add(wireframe);
 
-    // Equatorial & meridian hairlines
-    const ringGeo = new THREE.RingGeometry(1.78, 1.79, 64);
+    // Equatorial rule
+    const ringGeo = new THREE.RingGeometry(1.78, 1.795, 64);
     const ringMat = new THREE.MeshBasicMaterial({
-      color: 0xe4e2dc,
+      color: 0xc9c4b8,
       side: THREE.DoubleSide,
     });
     const equator = new THREE.Mesh(ringGeo, ringMat);
     equator.rotation.x = Math.PI / 2;
     rootGroup.add(equator);
 
-    // Spatial node clusters for each capability domain
     const nodes: NodeMeta[] = [];
-    const nodeGeo = new THREE.SphereGeometry(0.065, 16, 16);
+    const nodeGeo = new THREE.SphereGeometry(0.068, 16, 16);
     const edgePositions: {
       cat: SkillCategoryKey;
       line: THREE.Line;
@@ -125,7 +123,8 @@ export default function Skills3DCanvas({
 
       for (let i = 0; i < 4; i++) {
         const theta = baseAngle + (i - 1.5) * 0.28;
-        const phi = Math.PI / 2 + ((i % 2 === 0 ? 1 : -1) * 0.35 + (i - 1.5) * 0.12);
+        const phi =
+          Math.PI / 2 + ((i % 2 === 0 ? 1 : -1) * 0.35 + (i - 1.5) * 0.12);
         const r = 1.62;
 
         const x = r * Math.sin(phi) * Math.cos(theta);
@@ -135,30 +134,28 @@ export default function Skills3DCanvas({
         const pos = new THREE.Vector3(x, y, z);
         clusterPoints.push(pos);
 
-        const mat = new THREE.MeshBasicMaterial({ color: 0x111111 });
+        const mat = new THREE.MeshBasicMaterial({ color: 0x141413 });
         const mesh = new THREE.Mesh(nodeGeo, mat);
         mesh.position.copy(pos);
         mesh.userData = { category: cat };
         rootGroup.add(mesh);
 
-        nodes.push({ category: cat, mesh, baseScale: 1 });
+        nodes.push({ category: cat, mesh });
 
-        // Spoke to center
         const spokeGeo = new THREE.BufferGeometry().setFromPoints([
           centerAnchor,
           pos,
         ]);
         const spokeMat = new THREE.LineBasicMaterial({
-          color: 0xe4e2dc,
+          color: 0xc9c4b8,
           transparent: true,
-          opacity: 0.55,
+          opacity: 0.6,
         });
         const spokeLine = new THREE.Line(spokeGeo, spokeMat);
         rootGroup.add(spokeLine);
         edgePositions.push({ cat, line: spokeLine, mat: spokeMat });
       }
 
-      // Connect cluster nodes in a ring
       for (let i = 0; i < clusterPoints.length; i++) {
         const next = clusterPoints[(i + 1) % clusterPoints.length];
         const linkGeo = new THREE.BufferGeometry().setFromPoints([
@@ -166,9 +163,9 @@ export default function Skills3DCanvas({
           next,
         ]);
         const linkMat = new THREE.LineBasicMaterial({
-          color: 0xd4d2ca,
+          color: 0xb8b2a6,
           transparent: true,
-          opacity: 0.7,
+          opacity: 0.75,
         });
         const linkLine = new THREE.Line(linkGeo, linkMat);
         rootGroup.add(linkLine);
@@ -176,7 +173,6 @@ export default function Skills3DCanvas({
       }
     });
 
-    // Pointer interaction state
     let isDragging = false;
     let prevX = 0;
     let prevY = 0;
@@ -211,7 +207,6 @@ export default function Skills3DCanvas({
 
     const handlePointerUp = (e: PointerEvent) => {
       if (isDragging && Math.abs(velX) < 0.002 && Math.abs(velY) < 0.002) {
-        // Treat as click — check if a node was clicked
         const rect = renderer.domElement.getBoundingClientRect();
         pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -234,11 +229,10 @@ export default function Skills3DCanvas({
     window.addEventListener("pointermove", handlePointerMove);
     window.addEventListener("pointerup", handlePointerUp);
 
-    // Resize observer
     const handleResize = () => {
       if (!container) return;
       const w = container.clientWidth || 360;
-      const h = container.clientHeight || 320;
+      const h = container.clientHeight || 340;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -247,13 +241,12 @@ export default function Skills3DCanvas({
     const resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(container);
 
-    // Render loop
     let animId = 0;
-    const emeraldColor = new THREE.Color(0x15803d);
-    const inkColor = new THREE.Color(0x111111);
-    const mutedColor = new THREE.Color(0xa1a1aa);
-    const activeEdgeColor = new THREE.Color(0x15803d);
-    const idleEdgeColor = new THREE.Color(0xd4d2ca);
+    const crimsonColor = new THREE.Color(0x991b1b);
+    const pressBlackColor = new THREE.Color(0x141413);
+    const mutedColor = new THREE.Color(0x8c8a82);
+    const activeEdgeColor = new THREE.Color(0x991b1b);
+    const idleEdgeColor = new THREE.Color(0xb8b2a6);
 
     const animate = () => {
       animId = requestAnimationFrame(animate);
@@ -266,22 +259,21 @@ export default function Skills3DCanvas({
           rootGroup.rotation.x += (target.x - rootGroup.rotation.x) * 0.05;
           rootGroup.rotation.y += (target.y - rootGroup.rotation.y) * 0.05;
         } else if (!prefersReducedMotion) {
-          rootGroup.rotation.y += 0.0025 + velY;
+          rootGroup.rotation.y += 0.0022 + velY;
           rootGroup.rotation.x += velX;
           velX *= 0.92;
           velY *= 0.92;
         }
       }
 
-      // Update node colors & scales
       nodes.forEach((node) => {
         const mat = node.mesh.material as THREE.MeshBasicMaterial;
         const isMatch = currentActive === node.category;
         const targetColor = currentActive
           ? isMatch
-            ? emeraldColor
+            ? crimsonColor
             : mutedColor
-          : inkColor;
+          : pressBlackColor;
         mat.color.lerp(targetColor, 0.14);
 
         const targetScale = isMatch ? 1.45 : currentActive ? 0.8 : 1.0;
@@ -291,11 +283,10 @@ export default function Skills3DCanvas({
         );
       });
 
-      // Update edge colors
       edgePositions.forEach((edge) => {
         const isMatch = currentActive === edge.cat;
         edge.mat.color.lerp(isMatch ? activeEdgeColor : idleEdgeColor, 0.14);
-        edge.mat.opacity = isMatch ? 0.9 : currentActive ? 0.25 : 0.65;
+        edge.mat.opacity = isMatch ? 0.9 : currentActive ? 0.25 : 0.7;
       });
 
       renderer.render(scene, camera);
@@ -331,32 +322,32 @@ export default function Skills3DCanvas({
 
   if (!webglSupported) {
     return (
-      <div className="w-full h-full min-h-[300px] flex flex-col items-center justify-center p-6 text-center bg-[#F6F5F0] border border-[#E4E2DC] rounded-sm">
-        <div className="font-mono text-xs text-[#52525B] uppercase tracking-wider mb-1">
-          Capability Topology
+      <div className="w-full h-[340px] flex flex-col items-center justify-center p-6 text-center bg-[#ECE7DC]/75 border border-[#141413]">
+        <div className="font-mono text-xs text-[#141413] uppercase tracking-wider mb-1">
+          Spatial Capability Sphere
         </div>
-        <p className="text-xs text-[#52525B] max-w-xs">
-          Backend &amp; Infra • AI Agents &amp; RAG • Frontend • Blockchain
+        <p className="text-xs text-[#3F3F3C] max-w-xs">
+          Backend &amp; Core Infra • AI • Frontend • Blockchain
         </p>
       </div>
     );
   }
 
   return (
-    <div className="relative w-full h-[320px] sm:h-[360px] bg-[#F6F5F0] border border-[#E4E2DC] rounded-sm overflow-hidden">
+    <div className="relative w-full h-[340px] sm:h-[370px] bg-[#ECE7DC]/70 border border-[#141413] overflow-hidden">
       <div
         ref={mountRef}
         className="w-full h-full"
-        aria-label="Interactive 3D capability constellation. Drag to rotate or click a category."
+        aria-label="Interactive 3D capability globe. Drag to rotate or click nodes to highlight a domain."
       />
-      <div className="pointer-events-none absolute top-3 left-3 right-3 flex items-center justify-between font-mono text-[11px] text-[#52525B]">
-        <span>SPATIAL CAPABILITY GRAPH</span>
-        <span className="text-[#15803D]">
-          {activeCategory ? activeCategory.toUpperCase() : "DRAG TO ORBIT"}
+      <div className="pointer-events-none absolute top-0 left-0 right-0 px-3 py-2 border-b border-[#C9C4B8] bg-[#F4F1EA]/85 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#3F3F3C]">
+        <span>FIG. 01 — SPATIAL CAPABILITY SPHERE</span>
+        <span className="text-[#991B1B] font-semibold">
+          {activeCategory ? activeCategory.toUpperCase() : "DRAG TO INSPECT"}
         </span>
       </div>
-      <div className="pointer-events-none absolute bottom-3 left-3 font-mono text-[10px] text-[#52525B]">
-        Hover or click a domain to focus nodes
+      <div className="pointer-events-none absolute bottom-2.5 left-3 font-mono text-[10px] text-[#686762]">
+        Hover or click a domain column to focus nodes
       </div>
     </div>
   );

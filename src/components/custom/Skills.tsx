@@ -16,7 +16,7 @@ interface SkillGroup {
 const skillGroups: SkillGroup[] = [
   {
     key: "backend",
-    title: "Backend & Infra",
+    title: "Backend & Core Infra",
     items: [
       "Node.js",
       "Express",
@@ -29,18 +29,26 @@ const skillGroups: SkillGroup[] = [
       "WebRTC",
       "Docker",
       "Linux",
-      "Git/GitHub Actions",
+      "Git / GitHub Actions",
     ],
   },
   {
     key: "ai",
     title: "AI",
-    items: ["AI Agents", "RAG", "LangChain", "LangGraph", "LangSmith", "n8n"],
+    items: [
+      "AI Agents",
+      "RAG",
+      "LangChain",
+      "LangGraph",
+      "LangSmith",
+      "n8n",
+      "OpenAI / LLM Workflows",
+    ],
   },
   {
     key: "frontend",
     title: "Frontend",
-    items: ["TypeScript", "React", "Next.js", "Tailwind CSS"],
+    items: ["TypeScript", "React", "Next.js", "GSAP", "Tailwind CSS"],
   },
   {
     key: "blockchain",
@@ -62,11 +70,11 @@ export default function Skills() {
     if (prefersReducedMotion || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      gsap.from("[data-skills-reveal]", {
-        y: 16,
+      gsap.from("[data-cap-reveal]", {
+        y: 14,
         opacity: 0,
         duration: 0.45,
-        stagger: 0.07,
+        stagger: 0.06,
         ease: "power3.out",
         clearProps: "transform,opacity",
         scrollTrigger: {
@@ -88,53 +96,57 @@ export default function Skills() {
     <section
       id="skills"
       ref={sectionRef}
-      className="border-b border-[#E4E2DC] bg-[#FBFBF9]"
+      className="border-b-2 border-[#141413] bg-[#F4F1EA]"
     >
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-16">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 py-10 sm:py-12">
         {/* Section Header */}
         <div
-          data-skills-reveal
-          className="flex items-baseline justify-between gap-4 pb-5 mb-8 border-b border-[#E4E2DC]"
+          data-cap-reveal
+          className="flex flex-wrap items-baseline justify-between gap-3 pb-3 mb-6 border-b-2 border-[#141413]"
         >
           <div className="flex items-baseline gap-3">
-            <span className="font-mono text-xs text-[#52525B]">03</span>
-            <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#111111]">
-              Technical Capabilities
+            <span className="font-mono text-xs uppercase tracking-widest text-[#991B1B] font-semibold">
+              SECTION III
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#141413]">
+              Capabilities &amp; Spatial Node Box
             </h2>
           </div>
-          <span className="font-mono text-xs text-[#52525B]">
-            Core Production Stack
+          <span className="font-mono text-xs uppercase tracking-wider text-[#686762]">
+            Core Engineering Stack
           </span>
         </div>
 
-        {/* 12-Column Grid: Concise Categories + 3D Constellation */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left: Categorized Skill Matrix */}
-          <div className="lg:col-span-7 divide-y divide-[#E4E2DC] border-y border-[#E4E2DC]">
+        {/* 12-Column Broadsheet Split */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left: Ruled Capability Columns */}
+          <div className="lg:col-span-7 border-t border-l border-[#141413] grid grid-cols-1 sm:grid-cols-2">
             {skillGroups.map((group) => {
               const isActive = activeCategory === group.key;
               return (
                 <div
                   key={group.key}
-                  data-skills-reveal
+                  data-cap-reveal
                   onMouseEnter={() => setActiveCategory(group.key)}
                   onMouseLeave={() => setActiveCategory(null)}
                   onClick={() => handleToggle(group.key)}
-                  className={`py-4 px-3 -mx-3 rounded-sm transition-colors cursor-pointer ${
-                    isActive ? "bg-[#F6F5F0]" : "hover:bg-[#F6F5F0]/60"
+                  className={`p-4 border-r border-b border-[#141413] transition-colors cursor-pointer ${
+                    isActive
+                      ? "bg-[#ECE7DC]"
+                      : "bg-[#F4F1EA] hover:bg-[#ECE7DC]/60"
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2 mb-2.5">
-                    <h3 className="text-sm font-semibold text-[#111111] tracking-tight flex items-center gap-2">
+                  <div className="flex items-center justify-between gap-2 pb-2 mb-3 border-b border-[#C9C4B8]">
+                    <h3 className="font-serif text-base font-bold text-[#141413] flex items-center gap-2">
                       <span
-                        className={`w-1.5 h-1.5 rounded-full transition-colors ${
-                          isActive ? "bg-[#15803D]" : "bg-[#E4E2DC]"
+                        className={`w-2 h-2 rounded-full transition-colors ${
+                          isActive ? "bg-[#991B1B]" : "bg-[#C9C4B8]"
                         }`}
                       />
                       <span>{group.title}</span>
                     </h3>
-                    <span className="font-mono text-[11px] text-[#52525B]">
-                      {group.items.length} tools
+                    <span className="font-mono text-[10px] uppercase text-[#686762]">
+                      {group.items.length}
                     </span>
                   </div>
 
@@ -142,10 +154,10 @@ export default function Skills() {
                     {group.items.map((item) => (
                       <span
                         key={item}
-                        className={`px-2 py-0.5 text-xs font-mono rounded-sm border transition-colors ${
+                        className={`px-2 py-0.5 text-[11px] font-mono border transition-colors ${
                           isActive
-                            ? "bg-[#FBFBF9] border-[#15803D]/50 text-[#111111]"
-                            : "bg-[#F6F5F0] border-[#E4E2DC] text-[#111111]/90"
+                            ? "bg-[#F4F1EA] border-[#991B1B]/60 text-[#141413]"
+                            : "bg-[#ECE7DC]/70 border-[#C9C4B8] text-[#141413]"
                         }`}
                       >
                         {item}
@@ -157,8 +169,8 @@ export default function Skills() {
             })}
           </div>
 
-          {/* Right: Interactive 3D Spatial Graph */}
-          <div data-skills-reveal className="lg:col-span-5">
+          {/* Right: Interactive 3D Box */}
+          <div data-cap-reveal className="lg:col-span-5">
             <Skills3DCanvas
               activeCategory={activeCategory}
               onSelectCategory={handleToggle}

@@ -2,41 +2,43 @@
 @import "tw-animate-css";
 
 @theme {
-  --color-paper: #FBFBF9;
-  --color-paper-muted: #F6F5F0;
-  --color-ink: #111111;
-  --color-slate-muted: #52525B;
-  --color-rule: #E4E2DC;
-  --color-emerald-accent: #15803D;
+  --color-newsprint: #F4F1EA;
+  --color-newsprint-tint: #ECE7DC;
+  --color-press-black: #141413;
+  --color-ink-secondary: #3F3F3C;
+  --color-ink-muted: #686762;
+  --color-rule-light: #C9C4B8;
+  --color-crimson: #991B1B;
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-  --font-serif: var(--font-newsreader), Georgia, Cambria, "Times New Roman", serif;
+  --font-serif: var(--font-playfair), Georgia, Cambria, "Times New Roman", serif;
 }
 
 :root {
-  --paper: #FBFBF9;
-  --paper-muted: #F6F5F0;
-  --ink: #111111;
-  --slate-muted: #52525B;
-  --rule: #E4E2DC;
-  --emerald-accent: #15803D;
+  --newsprint: #F4F1EA;
+  --newsprint-tint: #ECE7DC;
+  --press-black: #141413;
+  --ink-secondary: #3F3F3C;
+  --ink-muted: #686762;
+  --rule-light: #C9C4B8;
+  --crimson: #991B1B;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--paper);
-    color: var(--ink);
+    background-color: var(--newsprint);
+    color: var(--press-black);
   }
 
   * {
-    border-color: var(--rule);
+    border-color: var(--rule-light);
   }
 
   body {
-    background-color: var(--paper);
-    color: var(--ink);
+    background-color: var(--newsprint);
+    color: var(--press-black);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -44,24 +46,31 @@
   }
 
   ::selection {
-    background-color: rgba(21, 128, 61, 0.14);
-    color: #111111;
+    background-color: rgba(153, 27, 27, 0.14);
+    color: #141413;
   }
 }
 
-/* Subtle archival paper grain texture (ultra-low opacity, non-intrusive) */
-.paper-grain {
-  background-image: radial-gradient(rgba(17, 17, 17, 0.035) 1px, transparent 0);
-  background-size: 24px 24px;
+/* Subtle physical newsprint texture */
+.newsprint-grain {
+  background-image: radial-gradient(rgba(20, 20, 19, 0.04) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Broadsheet double rule */
+.broadsheet-double-rule {
+  border-top: 2px solid #141413;
+  border-bottom: 1px solid #141413;
+  padding-top: 2px;
+  padding-bottom: 2px;
 }
 
 /* Crisp editorial focus ring */
 .editorial-focus:focus-visible {
-  outline: 2px solid var(--emerald-accent);
+  outline: 2px solid var(--crimson);
   outline-offset: 2px;
 }
 
-/* Reduced motion safeguard */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

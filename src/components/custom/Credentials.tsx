@@ -17,7 +17,7 @@ export default function Credentials() {
     if (prefersReducedMotion || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      gsap.from("[data-cred-reveal]", {
+      gsap.from("[data-honors-col]", {
         y: 14,
         opacity: 0,
         duration: 0.45,
@@ -39,119 +39,144 @@ export default function Credentials() {
     <section
       id="credentials"
       ref={sectionRef}
-      className="bg-[#FBFBF9]"
+      className="bg-[#F4F1EA]"
     >
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-16">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 py-10 sm:py-12">
         {/* Section Header */}
         <div
-          data-cred-reveal
-          className="flex items-baseline justify-between gap-4 pb-5 mb-8 border-b border-[#E4E2DC]"
+          data-honors-col
+          className="flex flex-wrap items-baseline justify-between gap-3 pb-3 mb-6 border-b-2 border-[#141413]"
         >
           <div className="flex items-baseline gap-3">
-            <span className="font-mono text-xs text-[#52525B]">04</span>
-            <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#111111]">
-              Achievements &amp; Education
+            <span className="font-mono text-xs uppercase tracking-widest text-[#991B1B] font-semibold">
+              SECTION IV
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#141413]">
+              Honors &amp; Academic Record
             </h2>
           </div>
-          <span className="font-mono text-xs text-[#52525B]">
-            Credentials
+          <span className="font-mono text-xs uppercase tracking-wider text-[#686762]">
+            Verified Credentials
           </span>
         </div>
 
-        {/* Two-Column Compact Dossier */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-          {/* Achievements */}
-          <div data-cred-reveal>
-            <h3 className="font-mono text-xs uppercase tracking-wider text-[#52525B] pb-3 mb-4 border-b border-[#E4E2DC]">
-              Achievements
+        {/* Two-Column Ruled Broadsheet Strip */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 border-t border-l border-[#141413]">
+          {/* Achievements (7 cols) */}
+          <div
+            data-honors-col
+            className="lg:col-span-7 p-5 border-r border-b border-[#141413] bg-[#F4F1EA]"
+          >
+            <h3 className="font-mono text-xs uppercase tracking-widest text-[#991B1B] font-semibold pb-2.5 mb-4 border-b border-[#141413]">
+              Achievements &amp; Hackathons
             </h3>
+
             <ul className="space-y-4">
-              <li className="flex items-start justify-between gap-4">
-                <div>
-                  <div className="text-sm sm:text-[15px] font-medium text-[#111111]">
-                    Cyber Utsav Hackathon
-                  </div>
-                  <div className="text-xs text-[#52525B]">
-                    National hackathon competition
-                  </div>
+              <li className="pb-4 border-b border-[#C9C4B8]">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                  <strong className="font-serif text-base font-bold text-[#141413]">
+                    NASA Space Apps Challenge (Local Level)
+                  </strong>
+                  <span className="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 border border-[#991B1B] text-[#991B1B] bg-[#ECE7DC]/70">
+                    Top 12 • Top 5 • Honourable Mention
+                  </span>
                 </div>
-                <span className="font-mono text-xs px-2 py-0.5 bg-[#F6F5F0] border border-[#E4E2DC] text-[#15803D] rounded-sm shrink-0">
+                <p className="text-sm text-[#3F3F3C] leading-relaxed">
+                  Finished in <strong className="text-[#141413]">Top 12</strong>
+                  , and from the top 4 selected teams secured{" "}
+                  <strong className="text-[#141413]">Top 5</strong> with a{" "}
+                  <strong className="text-[#141413]">
+                    Judge Honourable Mention
+                  </strong>{" "}
+                  for{" "}
+                  <a
+                    href="https://projectastra.earth/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-0.5 font-semibold text-[#141413] underline decoration-[#991B1B]/60 hover:text-[#991B1B]"
+                  >
+                    <span>Project Astra</span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </a>
+                  , a Mars astronaut map visualization (
+                  <span className="font-mono text-xs">OpenLayers</span>) and
+                  resource-efficient path simulation platform.
+                </p>
+              </li>
+
+              <li className="pb-3 border-b border-[#C9C4B8] flex items-baseline justify-between gap-4">
+                <div>
+                  <strong className="font-serif text-base font-bold text-[#141413]">
+                    Cyber Utsav Hackathon
+                  </strong>
+                  <p className="text-xs text-[#686762]">
+                    National software engineering competition
+                  </p>
+                </div>
+                <span className="font-mono text-xs px-2 py-0.5 border border-[#141413] bg-[#ECE7DC] text-[#141413] shrink-0">
                   1st Runner-up
                 </span>
               </li>
 
-              <li className="flex items-start justify-between gap-4">
+              <li className="flex items-baseline justify-between gap-4">
                 <div>
-                  <div className="text-sm sm:text-[15px] font-medium text-[#111111]">
+                  <strong className="font-serif text-base font-bold text-[#141413]">
                     100x Hackathon
-                  </div>
-                  <div className="text-xs text-[#52525B]">
-                    Rapid product engineering sprint
-                  </div>
+                  </strong>
+                  <p className="text-xs text-[#686762]">
+                    Rapid AI &amp; product engineering sprint
+                  </p>
                 </div>
-                <span className="font-mono text-xs px-2 py-0.5 bg-[#F6F5F0] border border-[#E4E2DC] text-[#52525B] rounded-sm shrink-0">
-                  Competitor
-                </span>
-              </li>
-
-              <li className="flex items-start justify-between gap-4">
-                <div>
-                  <a
-                    href="https://youtube.com/@codeghar"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm sm:text-[15px] font-medium text-[#111111] hover:text-[#15803D] transition-colors editorial-focus rounded-sm"
-                  >
-                    <span>CodeGhar YouTube Channel</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#52525B]" />
-                  </a>
-                  <div className="text-xs text-[#52525B]">
-                    Tutor &amp; Content Creator
-                  </div>
-                </div>
-                <span className="font-mono text-xs px-2 py-0.5 bg-[#F6F5F0] border border-[#E4E2DC] text-[#52525B] rounded-sm shrink-0">
-                  Educator
+                <span className="font-mono text-xs px-2 py-0.5 border border-[#C9C4B8] text-[#3F3F3C] shrink-0">
+                  Participant / Builder
                 </span>
               </li>
             </ul>
           </div>
 
-          {/* Education */}
-          <div data-cred-reveal>
-            <h3 className="font-mono text-xs uppercase tracking-wider text-[#52525B] pb-3 mb-4 border-b border-[#E4E2DC]">
-              Education
-            </h3>
-            <ul className="space-y-4">
-              <li className="pb-4 border-b border-[#E4E2DC]/70">
-                <div className="flex items-baseline justify-between gap-2 mb-0.5">
-                  <span className="text-sm sm:text-[15px] font-medium text-[#111111]">
-                    Amrit Science Campus (ASCOL), Kathmandu
-                  </span>
-                  <span className="font-mono text-xs text-[#52525B] shrink-0">
-                    2026–2030
-                  </span>
-                </div>
-                <div className="text-xs sm:text-sm text-[#52525B]">
-                  B.Sc. CSIT — <span className="italic">First Year</span>
-                </div>
-              </li>
+          {/* Education (5 cols) */}
+          <div
+            data-honors-col
+            className="lg:col-span-5 p-5 border-r border-b border-[#141413] bg-[#ECE7DC]/55 flex flex-col justify-between"
+          >
+            <div>
+              <h3 className="font-mono text-xs uppercase tracking-widest text-[#141413] font-semibold pb-2.5 mb-4 border-b border-[#141413]">
+                Academic Record
+              </h3>
 
-              <li>
-                <div className="flex items-baseline justify-between gap-2 mb-0.5">
-                  <span className="text-sm sm:text-[15px] font-medium text-[#111111]">
-                    NAMI International School, Kathmandu
-                  </span>
-                  <span className="font-mono text-xs text-[#52525B] shrink-0">
-                    2024–2026
-                  </span>
-                </div>
-                <div className="text-xs sm:text-sm text-[#52525B]">
-                  Class 12, Science —{" "}
-                  <span className="font-mono text-[#111111]">3.92 GPA</span>,
-                  Top 3 in batch
-                </div>
-              </li>
-            </ul>
+              <ul className="space-y-5">
+                <li className="pb-4 border-b border-[#C9C4B8]">
+                  <div className="flex items-baseline justify-between gap-2 mb-1">
+                    <strong className="font-serif text-base font-bold text-[#141413]">
+                      Amrit Science Campus (ASCOL), Kathmandu
+                    </strong>
+                    <span className="font-mono text-[11px] text-[#686762] shrink-0">
+                      Age 18
+                    </span>
+                  </div>
+                  <p className="text-sm text-[#3F3F3C]">
+                    B.Sc. CSIT, 1st Semester
+                  </p>
+                </li>
+
+                <li>
+                  <div className="flex items-baseline justify-between gap-2 mb-1">
+                    <strong className="font-serif text-base font-bold text-[#141413]">
+                      NAMI International School, Kathmandu
+                    </strong>
+                    <span className="font-mono text-[11px] font-semibold text-[#991B1B] shrink-0">
+                      3.92 GPA
+                    </span>
+                  </div>
+                  <p className="text-sm text-[#3F3F3C]">Class 12, Science</p>
+                </li>
+              </ul>
+            </div>
+
+            <div className="mt-6 pt-3 border-t border-[#C9C4B8] font-mono text-[11px] text-[#686762]">
+              PUBLISHED FROM KATHMANDU, NEPAL • AVAILABLE FOR BACKEND, AI &amp;
+              FDE ROLES
+            </div>
           </div>
         </div>
       </div>
