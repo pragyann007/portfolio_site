@@ -1,274 +1,177 @@
-"use client"
-import { motion } from "motion/react"
-import { Link } from 'next-view-transitions'
-import React, { useState, useEffect, useRef } from 'react'
-import { Download, Menu, X } from "lucide-react"
-import { LiquidButton } from '../animate-ui/components/buttons/liquid'
+"use client";
 
-const NavBar = () => {
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [age, setAge] = useState({ years: 0, months: 0, weeks: 0, days: 0, hours: 0, minutes: 0, seconds: 0 })
-  const menuRefs = useRef<(HTMLDivElement | null)[]>([])
-  const [hoverStyle, setHoverStyle] = useState({ left: 0, width: 0 })
+import React, { useState } from "react";
+import Link from "next/link";
+import { Check, Copy, Menu, X } from "lucide-react";
 
-  const menues = [
-    { name: "Home", link: "/" },
-    // { name: "About", link: "/about" },
-    { name: "My Works", link: "/works" },
-    { name: "Blog", link: "/blogs" },
-    // { name: "Contact", link: "/contact" }
-  ]
+const EMAIL = "pragyanthapaliya027@gmail.com";
 
-  // Calculate age with live updates
-  useEffect(() => {
-    const calculateAge = () => {
-      const dob = new Date(2008, 7, 2)
-      const now = new Date()
-      const diff = now.getTime() - dob.getTime()
+const editionIndex = [
+  { label: "FRONT PAGE", href: "/", external: false },
+  { label: "EXPERIENCE", href: "/#experience", external: false },
+  { label: "PROJECTS", href: "/#projects", external: false },
+  { label: "CAPABILITIES", href: "/#skills", external: false },
+  { label: "LEARNING", href: "/#learning", external: false },
+  { label: "EXTRAS", href: "/#extras", external: false },
+  { label: "LEETCODE & GITHUB ↗", href: "https://github.com/pragyann007", external: true },
+];
 
-      const years = Math.floor(diff / (1000 * 60 * 60 * 24 * 365.25))
-      const months = Math.floor((diff % (1000 * 60 * 60 * 24 * 365.25)) / (1000 * 60 * 60 * 24 * 30.44))
-      const weeks = Math.floor((diff % (1000 * 60 * 60 * 24 * 30.44)) / (1000 * 60 * 60 * 24 * 7))
-      const days = Math.floor((diff % (1000 * 60 * 60 * 24 * 7)) / (1000 * 60 * 60 * 24))
-      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))
-      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))
-      const seconds = Math.floor((diff % (1000 * 60)) / 1000)
+export default function NavBar() {
+  const [copied, setCopied] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-      setAge({ years, months, weeks, days, hours, minutes, seconds })
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
     }
-
-    calculateAge()
-    const interval = setInterval(calculateAge, 1000)
-    return () => clearInterval(interval)
-  }, [])
-
-  const handleMouseEnter = (index: number) => {
-    setHoveredIndex(index)
-    const element = menuRefs.current[index]
-    if (element) {
-      setHoverStyle({
-        left: element.offsetLeft,
-        width: element.offsetWidth
-      })
-    }
-  }
+  };
 
   return (
-    <div className='p-4 md:p-8'>
-      {/* Desktop Navbar */}
-      <motion.div 
-        className="navbar hidden lg:flex px-6 py-4 border border-border-custom bg-surface shadow-xl rounded-2xl justify-between items-center relative overflow-visible gap-8"
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ type: "spring", stiffness: 100, damping: 20 }}
-      >
-        {/* Glassy gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-neon-soft via-transparent to-neon-soft opacity-30 pointer-events-none rounded-2xl" />
-
-        {/* Logo */}
-        <motion.div 
-          className="relative z-10"
-          whileHover={{ scale: 1.05 }}
-          transition={{ type: "spring", stiffness: 300 }}
-        >
-          <h2 className='text-3xl font-bebas bg-gradient-to-r from-green-400 via-white to-neutral-300 bg-clip-text cursor-pointer  text-transparent font-bold'>
-            PRAGYAN
-          </h2>
-        </motion.div>
-
-        {/* Menu Items */}
-        <div className="flex-1 flex justify-center ml-40   items-center gap-1 text-lg relative">
-          {hoveredIndex !== null && (
-            <motion.div
-              layoutId="hoverBackground"
-              className="absolute bg-neon-soft rounded-lg z-0 border border-accent-green/10"
-              initial={false}
-              animate={{
-                left: hoverStyle.left,
-                width: hoverStyle.width,
-              }}
-              transition={{
-                type: "spring",
-                stiffness: 400,
-                damping: 30
-              }}
-              style={{
-                height: "100%",
-              }}
-            />
-          )}
-
-          {menues.map((menue, idx) => (
-            <div
-              key={idx}
-              ref={(el) => { menuRefs.current[idx] = el }}
-              className="relative"
-              onMouseEnter={() => handleMouseEnter(idx)}
-              onMouseLeave={() => setHoveredIndex(null)}
+    <header className="bg-[#F3EFE6] border-b border-[#121212]">
+      {/* Top Folio Bar */}
+      <div className="border-b border-[#C5BFB2] bg-[#EAE4D7]/80">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 py-1.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[10px] sm:text-[11px] font-mono text-[#3A3A38]">
+          <span className="tracking-wider uppercase">
+            VOL. IV • NO. 12 • KATHMANDU EDITION • DEC 2026
+          </span>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              title="Copy email address"
+              className="inline-flex items-center gap-1 hover:text-[#8F1D1D] transition-colors cursor-pointer editorial-focus rounded-sm"
             >
-              <Link href={menue.link} className="relative block px-4 py-2">
-                <motion.h3 
-                  className={`relative z-10 font-bebas transition-all duration-200 ${
-                    hoveredIndex === idx 
-                      ? 'text-accent-green scale-105' 
-                      : 'text-text-secondary'
-                  }`}
-                >
-                  {menue.name}
-                </motion.h3>
-              </Link>
-            </div>
-          ))}
-        </div>
-
-        {/* Age Counter */}
-        <motion.div 
-          className="flex items-center gap-1.5 px-3 py-2 bg-gradient-to-r from-neon-soft to-transparent rounded-lg border border-accent-green/20"
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.3 }}
-        >
-          {[
-            { value: age.years, label: 'Y' },
-            { value: age.months, label: 'M' },
-            { value: age.weeks, label: 'W' },
-            { value: age.days, label: 'D' },
-            { value: age.hours, label: 'H' },
-            { value: age.minutes, label: 'Min' },
-            { value: age.seconds, label: 'S' },
-          ].map((item, idx) => (
-            <React.Fragment key={idx}>
-              <div className="flex flex-col items-center">
-                <motion.span 
-                  className="text-xs font-bold font-mono bg-gradient-to-br from-accent-green to-neon-green bg-clip-text text-transparent"
-                  key={item.value}
-                  initial={{ scale: 1.2 }}
-                  animate={{ scale: 1 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  {String(item.value).padStart(2, '0')}
-                </motion.span>
-                <span className="text-[9px] text-text-secondary font-sans">{item.label}</span>
-              </div>
-              {idx < 6 && <span className="text-text-secondary text-xs">:</span>}
-            </React.Fragment>
-          ))}
-        </motion.div>
-
-        {/* Resume Button */}
-        <div className="flex items-center gap-4 relative z-10">
-          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-          <LiquidButton 
-  variant={"destructive"} 
-  onClick={() => {
-    const link = document.createElement('a')
-    link.href = '/resume.pdf' // or whatever your file name is
-    link.download = 'Pragyan_Thapaliya_Resume.pdf' // the name it will be saved as
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
-  }}
-  className='text-lg font-sans cursor-pointer px-6 py-3 rounded-lg w-full !bg-white hover:!bg-white/90 !text-bg shadow-lg shadow-white/20 transition-colors font-semibold'
->
-  Resume <Download className='inline-block ml-2' size={18} />
-</LiquidButton>
-          </motion.div>
-        </div>
-      </motion.div>
-
-      {/* Mobile Navbar */}
-      <motion.div 
-        className="navbar lg:hidden px-6 py-4 border border-border-custom bg-surface shadow-lg rounded-2xl relative overflow-hidden"
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ type: "spring", stiffness: 100, damping: 20 }}
-      >
-        <div className="flex justify-between items-center">
-        <h2 className='text-3xl font-bebas bg-gradient-to-r from-green-400 via-white to-neutral-300 bg-clip-text cursor-pointer  text-transparent font-bold'>
-            PRAGYAN
-          </h2>
-          
-          <motion.button
-            whileTap={{ scale: 0.9 }}
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-lg bg-neon-soft text-text-primary border border-accent-green/20"
-          >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </motion.button>
-        </div>
-
-        {/* Age Display Mobile */}
-        <div className="mt-3 flex items-center justify-center gap-1 px-3 py-2 bg-gradient-to-r from-neon-soft to-transparent rounded-lg border border-accent-green/20">
-          {[
-            { value: age.years, label: 'Y' },
-            { value: age.months, label: 'M' },
-            { value: age.weeks, label: 'W' },
-            { value: age.days, label: 'D' },
-            { value: age.hours, label: 'H' },
-            { value: age.minutes, label: 'Min' },
-            { value: age.seconds, label: 'S' },
-          ].map((item, idx) => (
-            <React.Fragment key={idx}>
-              <div className="flex flex-col items-center">
-                <motion.span 
-                  className="text-[10px] font-bold font-mono bg-gradient-to-br from-accent-green to-neon-green bg-clip-text text-transparent"
-                  key={item.value}
-                  initial={{ scale: 1.2 }}
-                  animate={{ scale: 1 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  {String(item.value).padStart(2, '0')}
-                </motion.span>
-                <span className="text-[8px] text-text-secondary font-sans">{item.label}</span>
-              </div>
-              {idx < 6 && <span className="text-text-secondary text-[10px]">:</span>}
-            </React.Fragment>
-          ))}
-        </div>
-
-        {/* Mobile Menu */}
-        <motion.div
-          initial={false}
-          animate={{ 
-            height: mobileMenuOpen ? "auto" : 0,
-            opacity: mobileMenuOpen ? 1 : 0
-          }}
-          transition={{ duration: 0.3 }}
-          className="overflow-hidden"
-        >
-          <div className="flex flex-col gap-3 mt-6 pb-4">
-            {menues.map((menue, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ x: -20, opacity: 0 }}
-                animate={{ 
-                  x: mobileMenuOpen ? 0 : -20,
-                  opacity: mobileMenuOpen ? 1 : 0
-                }}
-                transition={{ delay: idx * 0.1 }}
-              >
-                <Link 
-                  href={menue.link} 
-                  className="block px-4 py-3 rounded-lg bg-neon-soft hover:bg-accent-green/30 transition-colors font-bebas text-lg text-text-primary border border-accent-green/10"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {menue.name}
-                </Link>
-              </motion.div>
-            ))}
-            
-            <LiquidButton 
-  variant={"destructive"} 
-  className='text-lg font-sans cursor-pointer px-6 py-3 rounded-lg w-full !bg-white hover:!bg-white/90 !text-bg shadow-lg shadow-white/20 transition-colors font-semibold'
->
-  Resume <Download className='inline-block ml-2' size={18} />
-</LiquidButton>
+              {copied ? (
+                <>
+                  <Check className="w-3 h-3 text-[#8F1D1D]" />
+                  <span className="text-[#8F1D1D]">Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-3 h-3" />
+                  <span>{EMAIL}</span>
+                </>
+              )}
+            </button>
+            <span className="text-[#C5BFB2]">•</span>
+            <a
+              href="tel:+9779766525631"
+              className="hover:text-[#8F1D1D] transition-colors editorial-focus rounded-sm"
+            >
+              +977-9766525631
+            </a>
+            <span className="text-[#C5BFB2] hidden sm:inline">•</span>
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline font-semibold text-[#121212] hover:text-[#8F1D1D] transition-colors editorial-focus rounded-sm"
+            >
+              RESUME ↗
+            </a>
           </div>
-        </motion.div>
-      </motion.div>
-    </div>
-  )
-}
+        </div>
+      </div>
 
-export default NavBar
+      {/* Newspaper Masthead */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 pt-5 pb-4 text-center">
+        <div className="flex items-center justify-between md:justify-center">
+          <Link href="/" className="editorial-focus rounded-sm inline-block">
+            <div className="font-mono text-[10px] tracking-[0.26em] uppercase text-[#8F1D1D] font-semibold mb-1">
+              KATHMANDU SYSTEMS CHRONICLE • PRAGYAN THAPALIYA
+            </div>
+            <h1 className="font-serif text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-[#121212] leading-none">
+              THE PRAGYAN DISPATCH
+            </h1>
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label="Toggle edition index"
+            aria-expanded={mobileOpen}
+            className="md:hidden p-2 border border-[#121212] bg-[#EAE4D7] text-[#121212] editorial-focus"
+          >
+            {mobileOpen ? (
+              <X className="w-4 h-4" />
+            ) : (
+              <Menu className="w-4 h-4" />
+            )}
+          </button>
+        </div>
+      </div>
+
+      {/* Double-Ruled Quick-Jump Edition Index */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 pb-2">
+        <nav
+          aria-label="Edition index"
+          className="hidden md:flex items-center justify-center gap-6 py-2 border-t-2 border-b border-[#121212]"
+        >
+          {editionIndex.map((item) =>
+            item.external ? (
+              <a
+                key={item.label}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-[11px] uppercase tracking-wider text-[#121212] hover:text-[#8F1D1D] transition-colors editorial-focus rounded-sm whitespace-nowrap"
+              >
+                {item.label}
+              </a>
+            ) : (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="font-mono text-[11px] uppercase tracking-wider text-[#121212] hover:text-[#8F1D1D] transition-colors editorial-focus rounded-sm whitespace-nowrap"
+              >
+                {item.label}
+              </Link>
+            )
+          )}
+        </nav>
+
+        {/* Mobile Edition Index Drawer */}
+        {mobileOpen && (
+          <nav className="md:hidden border-t-2 border-b border-[#121212] py-2.5 space-y-1.5 bg-[#EAE4D7]/70 px-3">
+            {editionIndex.map((item) =>
+              item.external ? (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileOpen(false)}
+                  className="block font-mono text-xs uppercase tracking-wider text-[#121212] hover:text-[#8F1D1D] py-1.5 border-b border-[#C5BFB2] last:border-b-0"
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="block font-mono text-xs uppercase tracking-wider text-[#121212] hover:text-[#8F1D1D] py-1.5 border-b border-[#C5BFB2] last:border-b-0"
+                >
+                  {item.label}
+                </Link>
+              )
+            )}
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+              className="block font-mono text-xs uppercase tracking-wider text-[#8F1D1D] font-semibold py-1.5"
+            >
+              RESUME ↗
+            </a>
+          </nav>
+        )}
+      </div>
+    </header>
+  );
+}

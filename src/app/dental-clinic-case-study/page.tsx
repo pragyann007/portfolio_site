@@ -27,7 +27,6 @@ import { Fraunces, Inter, JetBrains_Mono } from "next/font/google"
 const fraunces = Fraunces({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
   display: "swap",
 })
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], display: "swap" })

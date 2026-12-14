@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Bebas_Neue } from "next/font/google";
+import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/ui/theme-provider";
 import { ViewTransitions } from "next-view-transitions";
-import Cursor from "@/components/custom/Cursor";
 import NavBar from "@/components/custom/NavBar";
 import Footer from "@/components/custom/Footer";
 
@@ -17,16 +15,16 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const bebasNeue = Bebas_Neue({
-  variable: "--font-bebas-neue",
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
   subsets: ["latin"],
-  weight: "400", // Bebas Neue only has one weight
+  weight: ["600", "700", "800"],
 });
 
-
 export const metadata: Metadata = {
-  title: "Pragyan Thapaliya - Developer",
-  description: "Pragyan Thapaliya is a passionate developer with expertise in web development, software engineering, and technology. With a strong background in programming languages and frameworks, Pragyan is dedicated to creating innovative solutions and contributing to the tech community.",
+  title: "The Pragyan Dispatch | Kathmandu Systems Chronicle | Backend & AI",
+  description:
+    "Physical broadsheet engineering dossier of Pragyan Thapaliya: production backends, AI agents & RAG, real-time systems, Rust, and applied FDE builds.",
 };
 
 export default function RootLayout({
@@ -35,22 +33,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="scroll-smooth">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${bebasNeue.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} bg-[#F3EFE6] text-[#121212] newsprint-grain antialiased min-h-screen flex flex-col`}
       >
         <ViewTransitions>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="dark"
-            enableSystem
-            disableTransitionOnChange
-          >
-            <NavBar/>
-            {children}
-            <Footer/>
-
-          </ThemeProvider>
+          <NavBar />
+          <main className="flex-1">{children}</main>
+          <Footer />
         </ViewTransitions>
       </body>
     </html>
