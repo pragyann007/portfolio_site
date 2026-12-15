@@ -199,12 +199,12 @@ export default function LearningAndExtras() {
               </div>
               <div className="mt-3 pt-2 border-t border-[#C5BFB2]">
                 <a
-                  href="https://youtube.com/@codeghar"
+                  href="https://www.youtube.com/@codegharnp"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 font-mono text-xs text-[#121212] hover:text-[#8F1D1D] underline decoration-[#C5BFB2]"
                 >
-                  <span>youtube.com/@codeghar</span>
+                  <span>https://www.youtube.com/@codegharnp</span>
                   <ArrowUpRight className="w-3 h-3" />
                 </a>
               </div>
